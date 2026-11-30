@@ -385,12 +385,44 @@ href="upload.html#catalogs">catalogs from disk</A>. <P>
 </td>
 </tr></table>
 <P>
-You can specify via the drop-down the type of your query:
-"observation boundary contains point", "observation boundary contains
-shape", "observation boundary is contained by shape",
-"observation boundary intersects shape", and "central point (s_ra,
-s_dec) is contained by shape." The latter refers to the columns "s_ra"
-and "s_dec" in the ObsTAP table.
+You can specify via the drop-down which kind of query you would like
+-- that is, what relationship the returned observations should have to
+the position or shape you enter. The options below the query type
+change accordingly. All query types also respect any other constraints
+you set.
+<UL>
+<LI><em>Observation boundary contains point</em> (default)
+<UL>
+<LI>Returns all observations that include the specified point. After
+selecting this query type, you just enter the target coordinates.
+</UL>
+<LI><em>Observation boundary contains shape</em>
+<UL>
+<LI>Returns only observations that cover the entire shape. Because
+the observations must enclose the whole region, a shape larger than a
+single observation in any dimension will return no results.
+</UL>
+<LI><em>Observation boundary is contained by shape</em>
+<UL>
+<LI>Returns only observations that lie entirely within the shape. The
+shape must therefore be larger than a single observation in every
+dimension, or no results will be returned.
+</UL>
+<LI><em>Observation boundary intersects shape</em>
+<UL>
+<LI>Returns all observations that overlap the shape at all. The center
+of the shape may or may not fall within the returned observations.
+</UL>
+<LI><em>Central point (s_ra, s_dec) is contained by shape</em>
+<UL>
+<LI>Returns only observations whose central positions (the "s_ra" and
+"s_dec" columns in the ObsTAP table) fall within the shape.
+</UL>
+</UL>
+For all of the query types except the first, you then choose "Cone
+Shape" or "Polygon Shape." For a cone, enter the center position and
+the cone radius. For a polygon, enter a list of 3 to 15 vertices, each
+given as a J2000 RA/Dec position pair, separated by commas.
 
 <P>
 
