@@ -2,3 +2,7 @@ rootProject.name = 'root'
 
 include 'firefly'
 
+
+// Gradle 9 requires every project to have an existing directory. help.gincl works from rootDir,
+// so each help project just points at the shared app folder.
+rootProject.children.each { it.projectDir = file('app') }
