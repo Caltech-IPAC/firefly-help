@@ -9,6 +9,13 @@ class ClosureScript extends groovy.lang.Script {
     }
 }
 
+// Gradle 9 removed Project.exec; run processes through an injected ExecOperations instead (works on Gradle 8 too)
+interface InjectedExecOps {
+    @javax.inject.Inject
+    ExecOperations getExecOps()
+}
+ext.execOps = objects.newInstance(InjectedExecOps).execOps
+
 ext.app_name =  findProperty("app_name") ?: name
 project.buildDir = findProperty('altBuildDir') ?: "${buildRoot}/${app_name}"            // allow for an alternate build directory
 
@@ -114,7 +121,7 @@ task buildClient(dependsOn: loadConfig) {
 
         InitNode(appRoot);
 
-        def res = exec {
+        def res = execOps.exec {
             workingDir appRoot
             commandLine 'yarn', 'build'
             environment ('BUILD_DIR', buildDir)
@@ -182,7 +189,7 @@ ext.InitNode = { workDir ->
     }
 
     if (file("${workDir}/package.json").exists()) {
-        exec {
+        execOps.exec {
             workingDir = workDir
             executable "yarn"
             args "install", "--ignore-platform", "--frozen-lockfile"
@@ -194,7 +201,7 @@ ext.InitNode = { workDir ->
 ext.getCommitHash = { workDir="." ->
     try {
         def hashOut = new ByteArrayOutputStream()
-        exec {
+        execOps.exec {
             commandLine "git", "rev-parse", "--short", "HEAD"
             workingDir = workDir
             standardOutput = hashOut
